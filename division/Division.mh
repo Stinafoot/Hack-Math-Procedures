@@ -1,0 +1,20 @@
+(DIV)
+//short div(short *x, short *y) {
+
+  // define args
+  
+  // define locals
+    
+  // for(short *track=x; track > y; quotient++) {
+
+    // while track > y
+    
+    // track = track - y ;    
+
+    // quotient++
+    
+  // }
+  
+  // return quotient ;
+  
+// }

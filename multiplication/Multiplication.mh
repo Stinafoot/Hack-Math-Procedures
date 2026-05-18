@@ -1,0 +1,111 @@
+(MULT)
+  //short mult(short x, short y) {
+
+  // push Frame with 2 args and 2 locals
+  $pushFrame 2 2
+
+  // define args
+  =MULT.x 0 // index 0 in args
+  =MULT.y 1 // index 1 in args
+
+  // define locals
+  =MULT.product 0 // index 0 in loc
+  =MULT.cnt 1 //index 1 in loc
+
+  //////////////////////////////
+  // Set cnt and product to 0 //
+  //////////////////////////////
+
+  // Set D to 0
+  D=0
+
+  // set cnt and product to D
+  $setLocal MULT.cnt
+  $setLocal MULT.product
+
+  // while(cnt < y) {
+  (MULT.LOOP1)
+
+    //////////////////////////////
+    //   Exit loop if cnt < y   //
+    //////////////////////////////
+
+    // Store cnt in D and Push to Stack
+    $getLocal MULT.cnt
+    $pushD
+
+    // Store y in D and Push to Stack
+    $getArgument MULT.y
+    $pushD
+
+    // check if cnt < y and Pop result to D
+    $lt
+    $popAD
+
+    // exit if D == 0
+    @MULT.LOOP1EXIT
+    D;JEQ
+
+
+    // product = product + x ;
+
+    //////////////////////////////
+    //     Add x to product     //
+    //////////////////////////////
+
+    // Store product in D and Push to Stack
+    $getLocal MULT.product
+    $pushD
+
+    // Store x in D and Push to Stack
+    $getArgument MULT.x
+    $pushD
+
+    // Add product and x and Pop result to D
+    $add
+    $popAD
+
+    // Set product to D
+    $setLocal MULT.product
+
+    // cnt++
+
+    //////////////////////////////
+    //      Increment cnt       //
+    //////////////////////////////
+
+    // Store cnt in D
+    $getLocal MULT.cnt
+
+    // Increment D
+    D=D+1
+
+    // Set product to D
+    $setLocal MULT.cnt
+
+  // }
+
+  // Jump to MULT.LOOP1
+  @MULT.LOOP1
+  0;JMP
+
+
+  (MULT.LOOP1EXIT)
+  // return product
+
+    //////////////////////////////
+    //      Return to Call      //
+    //////////////////////////////
+
+  // Store product in D
+  $getLocal MULT.product
+
+  // Set args[0] to D
+  $setArgument 0
+
+  // pop Frame with 2 args and 2 locals
+  $popFrame 2 2
+
+  // return to call
+  $return
+// }
